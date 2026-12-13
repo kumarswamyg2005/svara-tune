@@ -3,7 +3,7 @@
 from svara import decode, evaluate
 
 # Changing decode settings must be a deliberate act: update this hash and re-run every baseline.
-EXPECTED_HASH = "FILL_IN_AT_STEP_5"
+EXPECTED_HASH = "0bfc9499a97ac277"
 
 
 def test_decode_config_is_greedy_english_no_timestamps():
