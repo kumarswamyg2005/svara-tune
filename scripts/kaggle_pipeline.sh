@@ -5,6 +5,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 # Kaggle gives "T4 x2". Use one card: two would make Trainer double the effective batch (32 -> 64).
 export CUDA_VISIBLE_DEVICES=0
+export PYTHONUNBUFFERED=1  # stream logs live instead of in chunks
+mkdir -p runs
+exec > >(tee -a runs/pipeline.log) 2>&1  # full log is saved with the results
 EVAL="uv run python scripts/evaluate.py"
 ADAPTER=runs/lora_small_r32_s42/adapter
 SETS="val test librispeech"

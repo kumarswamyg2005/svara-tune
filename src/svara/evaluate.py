@@ -112,7 +112,7 @@ def load_model(model_id: str, adapter: str | None, device: str):
 
     dtype = torch.float16 if device == "cuda" else torch.float32
     processor = WhisperProcessor.from_pretrained(model_id)
-    model = WhisperForConditionalGeneration.from_pretrained(model_id, torch_dtype=dtype)
+    model = WhisperForConditionalGeneration.from_pretrained(model_id, dtype=dtype)
     lora_params = 0
     if adapter:
         from peft import PeftModel
