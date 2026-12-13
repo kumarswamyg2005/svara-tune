@@ -1,0 +1,930 @@
+{
+ "dataset": "ai4bharat/Svarah",
+ "filter": {
+  "empty_text": 0,
+  "input": 6656,
+  "kept": 6656,
+  "too_long": 0
+ },
+ "revision": "ebbf7777fe771490696a3f7b007097606fa8c924",
+ "seed": 42,
+ "speaker_key": "8 demographic fields; combinations differing in one non-gender field merged (ADR-0002). Svarah has no speaker id column.",
+ "speakers": {
+  "spk_02a2caaf": {
+   "gender": "Male",
+   "language": "Dogri",
+   "members": [
+    "Male|18-30|Dogri|Jammu Kashmir|Jammu|Senior Secondary Level at School (10+2)|Full Time|Technology and Services"
+   ]
+  },
+  "spk_0539cfea": {
+   "gender": "Female",
+   "language": "Bodo",
+   "members": [
+    "Female|18-30|Bodo|Assam|Kokrajhar|Post Graduate|Other|Education and Research"
+   ]
+  },
+  "spk_05f73314": {
+   "gender": "Female",
+   "language": "Odia",
+   "members": [
+    "Female|18-30|Odia|Odisha|Khordha|Post Graduate|Full Time|Transportation and Logistics"
+   ]
+  },
+  "spk_0805afb8": {
+   "gender": "Female",
+   "language": "Tamil",
+   "members": [
+    "Female|45-60|Tamil|Tamil Nadu|Chennai|Post Graduate|Full Time|Technology and Services"
+   ]
+  },
+  "spk_0b883dad": {
+   "gender": "Female",
+   "language": "Urdu",
+   "members": [
+    "Female|30-45|Urdu|Karnataka|Bangalore Urban|Post Graduate|Part Time|Education and Research"
+   ]
+  },
+  "spk_0d0e8d01": {
+   "gender": "Female",
+   "language": "Telugu",
+   "members": [
+    "Female|30-45|Telugu|Andhra Pradesh|West Godavari|Post Graduate|Full Time|Information and Media"
+   ]
+  },
+  "spk_0dc085c3": {
+   "gender": "Male",
+   "language": "Konkani",
+   "members": [
+    "Male|60+|Konkani|Goa|North Goa|Graduate|Full Time|Financial Services (Banking and Insurance)"
+   ]
+  },
+  "spk_10b078e1": {
+   "gender": "Male",
+   "language": "Urdu",
+   "members": [
+    "Male|45-60|Urdu|Gujarat|Ahmedabad|Diploma Holder|Other|Government"
+   ]
+  },
+  "spk_114ff53b": {
+   "gender": "Female",
+   "language": "Konkani",
+   "members": [
+    "Female|18-30|Konkani|Goa|South Goa|Post Graduate|Full Time|Government"
+   ]
+  },
+  "spk_121e25d9": {
+   "gender": "Male",
+   "language": "Hindi",
+   "members": [
+    "Male|18-30|Hindi|Maharashtra|Pune|Under Graduate Student|Freelance|Financial Services (Banking and Insurance)"
+   ]
+  },
+  "spk_12528a60": {
+   "gender": "Female",
+   "language": "Urdu",
+   "members": [
+    "Female|18-30|Urdu|Maharashtra|Thane|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_14af7751": {
+   "gender": "Female",
+   "language": "Nepali",
+   "members": [
+    "Female|45-60|Nepali|Assam|Kamrup|Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_14fcb9cf": {
+   "gender": "Female",
+   "language": "Konkani",
+   "members": [
+    "Female|30-45|Konkani|Goa|North Goa|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_1acd3db2": {
+   "gender": "Male",
+   "language": "Urdu",
+   "members": [
+    "Male|30-45|Urdu|Gujarat|Ahmedabad|Graduate|Full Time|Technology and Services"
+   ]
+  },
+  "spk_1c02e1b8": {
+   "gender": "Female",
+   "language": "Marathi",
+   "members": [
+    "Female|30-45|Marathi|Maharashtra|Pune|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_1d0553d6": {
+   "gender": "Male",
+   "language": "Odia",
+   "members": [
+    "Male|45-60|Odia|Odisha|Puri|Doctoral (PhD) or higher level|Full Time|Education and Research"
+   ]
+  },
+  "spk_1e0a19fc": {
+   "gender": "Male",
+   "language": "Bodo",
+   "members": [
+    "Male|45-60|Bodo|Assam|Udalguri|Doctoral (PhD) or higher level|Freelance|Education and Research"
+   ]
+  },
+  "spk_1e34483b": {
+   "gender": "Female",
+   "language": "Kannada",
+   "members": [
+    "Female|45-60|Kannada|Karnataka|Bangalore Urban|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_2411c230": {
+   "gender": "Female",
+   "language": "Bengali",
+   "members": [
+    "Female|30-45|Bengali|West Bengal|Kolkata|Post Graduate|Part Time|Education and Research"
+   ]
+  },
+  "spk_24481cc0": {
+   "gender": "Female",
+   "language": "Tamil",
+   "members": [
+    "Female|18-30|Tamil|Kerala|Thiruvananthapuram|Under Graduate Student|Full Time|Technology and Services"
+   ]
+  },
+  "spk_2690765a": {
+   "gender": "Female",
+   "language": "Dogri",
+   "members": [
+    "Female|30-45|Dogri|Jammu Kashmir|Jammu|Doctoral (PhD) or higher level|Full Time|Education and Research"
+   ]
+  },
+  "spk_26f7b84c": {
+   "gender": "Male",
+   "language": "Kannada",
+   "members": [
+    "Male|45-60|Kannada|Karnataka|Shimoga|Post Graduate|Other|Manufacturing"
+   ]
+  },
+  "spk_274b4017": {
+   "gender": "Female",
+   "language": "Bengali",
+   "members": [
+    "Female|45-60|Bengali|West Bengal|South 24 Parganas|Graduate|Other|Financial Services (Banking and Insurance)"
+   ]
+  },
+  "spk_288f2d8a": {
+   "gender": "Female",
+   "language": "Tamil",
+   "members": [
+    "Female|30-45|Tamil|Tamil Nadu|Chennai|Graduate|Freelance|Education and Research"
+   ]
+  },
+  "spk_2b913129": {
+   "gender": "Female",
+   "language": "Telugu",
+   "members": [
+    "Female|45-60|Telugu|Andhra Pradesh|Guntur|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_2bad677e": {
+   "gender": "Male",
+   "language": "Punjabi",
+   "members": [
+    "Male|60+|Punjabi|Punjab|Rupnagar|Graduate|Other|Government"
+   ]
+  },
+  "spk_2da0c3ba": {
+   "gender": "Female",
+   "language": "Punjabi",
+   "members": [
+    "Female|18-30|Punjabi|Punjab|Patiala|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_2da3020c": {
+   "gender": "Male",
+   "language": "Urdu",
+   "members": [
+    "Male|18-30|Urdu|Bihar|Gaya|Graduate|Full Time|Technology and Services"
+   ]
+  },
+  "spk_2da3dfb0": {
+   "gender": "Female",
+   "language": "Sindhi",
+   "members": [
+    "Female|30-45|Sindhi|Gujarat|Ahmedabad|Post Graduate|Full Time|Information and Media"
+   ]
+  },
+  "spk_31e597ed": {
+   "gender": "Male",
+   "language": "Kashmiri",
+   "members": [
+    "Male|45-60|Kashmiri|Jammu Kashmir|Srinagar|Doctoral (PhD) or higher level|Full Time|Education and Research"
+   ]
+  },
+  "spk_348de4c5": {
+   "gender": "Male",
+   "language": "Hindi",
+   "members": [
+    "Male|30-45|Hindi|Gujarat|Vadodara|Post Graduate|Full Time|Information and Media"
+   ]
+  },
+  "spk_34c17636": {
+   "gender": "Male",
+   "language": "Maithili",
+   "members": [
+    "Male|60+|Maithili|Bihar|Madhubani|Doctoral (PhD) or higher level|Freelance|Government"
+   ]
+  },
+  "spk_3a94c182": {
+   "gender": "Female",
+   "language": "Marathi",
+   "members": [
+    "Female|18-30|Marathi|Maharashtra|Ratnagiri|Graduate|Part Time|Social service"
+   ]
+  },
+  "spk_3e392606": {
+   "gender": "Female",
+   "language": "Malayalam",
+   "members": [
+    "Female|30-45|Malayalam|Kerala|Pathanamthitta|Post Graduate|Other|Financial Services (Banking and Insurance)"
+   ]
+  },
+  "spk_3e416566": {
+   "gender": "Female",
+   "language": "Dogri",
+   "members": [
+    "Female|18-30|Dogri|Jammu Kashmir|Jammu|Graduate|Other|Education and Research",
+    "Female|18-30|Dogri|Jammu Kashmir|Jammu|Under Graduate Student|Other|Education and Research"
+   ]
+  },
+  "spk_495812d0": {
+   "gender": "Male",
+   "language": "Bodo",
+   "members": [
+    "Male|18-30|Bodo|Assam|Kokrajhar|Post Graduate|Part Time|Education and Research"
+   ]
+  },
+  "spk_4a0937d1": {
+   "gender": "Female",
+   "language": "Tamil",
+   "members": [
+    "Female|18-30|Tamil|Tamil Nadu|Virudhunagar|Post Graduate|Full Time|Technology and Services"
+   ]
+  },
+  "spk_513ce421": {
+   "gender": "Female",
+   "language": "Tamil",
+   "members": [
+    "Female|60+|Tamil|Madhya Pradesh|Ujjain|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_51ac6648": {
+   "gender": "Male",
+   "language": "Kannada",
+   "members": [
+    "Male|60+|Kannada|Telangana|Hyderabad|Post Graduate|Full Time|Technology and Services"
+   ]
+  },
+  "spk_53e56a62": {
+   "gender": "Male",
+   "language": "Malayalam",
+   "members": [
+    "Male|45-60|Malayalam|Kerala|Pathanamthitta|Graduate|Full Time|Government"
+   ]
+  },
+  "spk_5413a12c": {
+   "gender": "Female",
+   "language": "Telugu",
+   "members": [
+    "Female|45-60|Telugu|Andhra Pradesh|Kurnool|Post Graduate|Full Time|Technology and Services"
+   ]
+  },
+  "spk_5a07d783": {
+   "gender": "Female",
+   "language": "Telugu",
+   "members": [
+    "Female|45-60|Telugu|Andhra Pradesh|Krishna|Graduate|Part Time|Technology and Services"
+   ]
+  },
+  "spk_5b3a9022": {
+   "gender": "Female",
+   "language": "Malayalam",
+   "members": [
+    "Female|18-30|Malayalam|Kerala|Pathanamthitta|Post Graduate|Full Time|Education and Research",
+    "Female|18-30|Malayalam|Kerala|Pathanamthitta|Post Graduate|Full Time|Technology and Services"
+   ]
+  },
+  "spk_5ece4623": {
+   "gender": "Male",
+   "language": "Marathi",
+   "members": [
+    "Male|60+|Marathi|Maharashtra|Solapur|Graduate|Full Time|Healthcare (Medical &amp; Pharma)"
+   ]
+  },
+  "spk_5f96b2db": {
+   "gender": "Female",
+   "language": "Odia",
+   "members": [
+    "Female|30-45|Odia|Odisha|Cuttack|Graduate|Other|Healthcare (Medical &amp; Pharma)"
+   ]
+  },
+  "spk_603a2648": {
+   "gender": "Male",
+   "language": "Kannada",
+   "members": [
+    "Male|18-30|Kannada|Karnataka|Bangalore Urban|Graduate|Part Time|Information and Media"
+   ]
+  },
+  "spk_65b1990e": {
+   "gender": "Male",
+   "language": "Kashmiri",
+   "members": [
+    "Male|18-30|Kashmiri|Jammu Kashmir|Srinagar|Post Graduate|Other|Education and Research"
+   ]
+  },
+  "spk_67b7161f": {
+   "gender": "Male",
+   "language": "Gujarati",
+   "members": [
+    "Male|45-60|Gujarati|Gujarat|Amreli|Post Graduate|Part Time|Education and Research"
+   ]
+  },
+  "spk_68def7f0": {
+   "gender": "Male",
+   "language": "Telugu",
+   "members": [
+    "Male|45-60|Telugu|Telangana|Hyderabad|Doctoral (PhD) or higher level|Full Time|Education and Research"
+   ]
+  },
+  "spk_6ef20d2e": {
+   "gender": "Male",
+   "language": "Maithili",
+   "members": [
+    "Male|30-45|Maithili|Bihar|Sitamarhi|Graduate|Part Time|Education and Research"
+   ]
+  },
+  "spk_6f4aff37": {
+   "gender": "Female",
+   "language": "Nepali",
+   "members": [
+    "Female|30-45|Nepali|West Bengal|Kalimpong|Post Graduate|Other|Social service"
+   ]
+  },
+  "spk_70df50f0": {
+   "gender": "Male",
+   "language": "Odia",
+   "members": [
+    "Male|18-30|Odia|Odisha|Sundergarh|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_76be7190": {
+   "gender": "Male",
+   "language": "Tamil",
+   "members": [
+    "Male|30-45|Tamil|Karnataka|Bangalore Rural|Doctoral (PhD) or higher level|Full Time|Education and Research"
+   ]
+  },
+  "spk_76f95fda": {
+   "gender": "Female",
+   "language": "Telugu",
+   "members": [
+    "Female|45-60|Telugu|Odisha|Sambalpur|Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_77a83a65": {
+   "gender": "Male",
+   "language": "Dogri",
+   "members": [
+    "Male|45-60|Dogri|Jammu Kashmir|Jammu|Graduate|Full Time|Retail"
+   ]
+  },
+  "spk_7ad518c5": {
+   "gender": "Female",
+   "language": "Tamil",
+   "members": [
+    "Female|18-30|Tamil|Karnataka|Bangalore Urban|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_7cbf88ae": {
+   "gender": "Female",
+   "language": "Kannada",
+   "members": [
+    "Female|18-30|Kannada|Karnataka|Hassan|Post Graduate|Full Time|Technology and Services"
+   ]
+  },
+  "spk_7e47e7f0": {
+   "gender": "Male",
+   "language": "Assamese",
+   "members": [
+    "Male|18-30|Assamese|Assam|Kamrup Metropolitan|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_8af921bc": {
+   "gender": "Female",
+   "language": "Urdu",
+   "members": [
+    "Female|45-60|Urdu|Maharashtra|Satara|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_8d947860": {
+   "gender": "Male",
+   "language": "Assamese",
+   "members": [
+    "Male|18-30|Assamese|Assam|Lakhimpur|Post Graduate|Full Time|Technology and Services"
+   ]
+  },
+  "spk_8f2b3ab1": {
+   "gender": "Female",
+   "language": "Konkani",
+   "members": [
+    "Female|45-60|Konkani|Goa|North Goa|Graduate|Other|Education and Research"
+   ]
+  },
+  "spk_91c716a7": {
+   "gender": "Female",
+   "language": "Punjabi",
+   "members": [
+    "Female|45-60|Punjabi|Punjab|Fatehgarh Sahib|Post Graduate|Other|Education and Research"
+   ]
+  },
+  "spk_9359be12": {
+   "gender": "Male",
+   "language": "Bengali",
+   "members": [
+    "Male|60+|Bengali|West Bengal|South 24 Parganas|Post Graduate|Other|Financial Services (Banking and Insurance)"
+   ]
+  },
+  "spk_98bbc429": {
+   "gender": "Female",
+   "language": "Maithili",
+   "members": [
+    "Female|18-30|Maithili|Bihar|Darbhanga|Post Graduate|Part Time|Education and Research"
+   ]
+  },
+  "spk_9da37fba": {
+   "gender": "Male",
+   "language": "Gujarati",
+   "members": [
+    "Male|18-30|Gujarati|Gujarat|Sabarkantha|Post Graduate|Full Time|Information and Media"
+   ]
+  },
+  "spk_9eff75b3": {
+   "gender": "Female",
+   "language": "Telugu",
+   "members": [
+    "Female|45-60|Telugu|Telangana|Hyderabad|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_a147992a": {
+   "gender": "Male",
+   "language": "Bengali",
+   "members": [
+    "Male|18-30|Bengali|West Bengal|Kolkata|Doctoral (PhD) or higher level|Full Time|Education and Research"
+   ]
+  },
+  "spk_a327b8f2": {
+   "gender": "Male",
+   "language": "Tamil",
+   "members": [
+    "Male|45-60|Tamil|Tamil Nadu|Karur|Post Graduate|Full Time|Information and Media"
+   ]
+  },
+  "spk_a4d7896e": {
+   "gender": "Male",
+   "language": "Konkani",
+   "members": [
+    "Male|18-30|Konkani|Goa|South Goa|Post Graduate|Full Time|Technology and Services"
+   ]
+  },
+  "spk_a5ebbad9": {
+   "gender": "Female",
+   "language": "Gujarati",
+   "members": [
+    "Female|30-45|Gujarati|Gujarat|Amreli|Post Graduate|Freelance|Education and Research"
+   ]
+  },
+  "spk_a7ab6fb6": {
+   "gender": "Male",
+   "language": "Malayalam",
+   "members": [
+    "Male|30-45|Malayalam|Kerala|Palakkad|Post Graduate|Full Time|Technology and Services"
+   ]
+  },
+  "spk_a7c054e4": {
+   "gender": "Female",
+   "language": "Tamil",
+   "members": [
+    "Female|30-45|Tamil|Tamil Nadu|Chennai|Post Graduate|Part Time|Information and Media",
+    "Female|30-45|Tamil|Tamil Nadu|Chennai|Post Graduate|Part Time|Technology and Services"
+   ]
+  },
+  "spk_a8239907": {
+   "gender": "Male",
+   "language": "Marathi",
+   "members": [
+    "Male|30-45|Marathi|Maharashtra|Raigad|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_a8f4c681": {
+   "gender": "Male",
+   "language": "Assamese",
+   "members": [
+    "Male|30-45|Assamese|Assam|Nagaon|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_aecf0bcf": {
+   "gender": "Female",
+   "language": "Bodo",
+   "members": [
+    "Female|30-45|Bodo|Assam|Kokrajhar|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_b827cb29": {
+   "gender": "Female",
+   "language": "Punjabi",
+   "members": [
+    "Female|30-45|Punjabi|Punjab|Patiala|Post Graduate|Part Time|Education and Research"
+   ]
+  },
+  "spk_baa528d2": {
+   "gender": "Male",
+   "language": "Kannada",
+   "members": [
+    "Male|30-45|Kannada|Karnataka|Bangalore Urban|Post Graduate|Full Time|Education and Research",
+    "Male|30-45|Kannada|Karnataka|Shimoga|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_bb3d8b08": {
+   "gender": "Female",
+   "language": "Maithili",
+   "members": [
+    "Female|45-60|Maithili|Bihar|Darbhanga|Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_bb526278": {
+   "gender": "Female",
+   "language": "Kashmiri",
+   "members": [
+    "Female|30-45|Kashmiri|Jammu Kashmir|Srinagar|Doctoral (PhD) or higher level|Other|Education and Research"
+   ]
+  },
+  "spk_bbd062f3": {
+   "gender": "Female",
+   "language": "Kannada",
+   "members": [
+    "Female|30-45|Kannada|Karnataka|Gulbarga|Post Graduate|Full Time|Technology and Services"
+   ]
+  },
+  "spk_bc01b347": {
+   "gender": "Female",
+   "language": "Gujarati",
+   "members": [
+    "Female|18-30|Gujarati|Gujarat|Amreli|Graduate|Other|Entertainment"
+   ]
+  },
+  "spk_bc128eeb": {
+   "gender": "Male",
+   "language": "Assamese",
+   "members": [
+    "Male|60+|Assamese|Assam|Biswanath|Post Graduate|Other|Education and Research"
+   ]
+  },
+  "spk_bd212ade": {
+   "gender": "Female",
+   "language": "Hindi",
+   "members": [
+    "Female|45-60|Hindi|West Bengal|Kolkata|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_c20439f5": {
+   "gender": "Female",
+   "language": "Dogri",
+   "members": [
+    "Female|45-60|Dogri|Jammu Kashmir|Jammu|Doctoral (PhD) or higher level|Other|Education and Research"
+   ]
+  },
+  "spk_c26634cb": {
+   "gender": "Male",
+   "language": "Gujarati",
+   "members": [
+    "Male|30-45|Gujarati|Gujarat|Sabarkantha|Post Graduate|Part Time|Education and Research"
+   ]
+  },
+  "spk_c8daf25f": {
+   "gender": "Female",
+   "language": "Assamese",
+   "members": [
+    "Female|30-45|Assamese|Assam|Biswanath|Doctoral (PhD) or higher level|Full Time|Information and Media"
+   ]
+  },
+  "spk_caf65e20": {
+   "gender": "Male",
+   "language": "Punjabi",
+   "members": [
+    "Male|30-45|Punjabi|Punjab|Mansa|Post Graduate|Full Time|Government"
+   ]
+  },
+  "spk_cc3bab09": {
+   "gender": "Female",
+   "language": "Hindi",
+   "members": [
+    "Female|30-45|Hindi|Goa|South Goa|Post Graduate|Full Time|Technology and Services"
+   ]
+  },
+  "spk_cd72a00c": {
+   "gender": "Female",
+   "language": "Bengali",
+   "members": [
+    "Female|18-30|Bengali|West Bengal|South 24 Parganas|Post Graduate|Full Time|Information and Media"
+   ]
+  },
+  "spk_ce31f68c": {
+   "gender": "Male",
+   "language": "Bodo",
+   "members": [
+    "Male|30-45|Bodo|Assam|Kokrajhar|Post Graduate|Other|Education and Research"
+   ]
+  },
+  "spk_cf83f8a3": {
+   "gender": "Female",
+   "language": "Maithili",
+   "members": [
+    "Female|30-45|Maithili|Bihar|Darbhanga|Post Graduate|Freelance|Information and Media"
+   ]
+  },
+  "spk_cfd14342": {
+   "gender": "Female",
+   "language": "Assamese",
+   "members": [
+    "Female|18-30|Assamese|Assam|Nalbari|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_d486b727": {
+   "gender": "Male",
+   "language": "Nepali",
+   "members": [
+    "Male|45-60|Nepali|Meghalaya|Ri Bhoi|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_d6114749": {
+   "gender": "Female",
+   "language": "Odia",
+   "members": [
+    "Female|60+|Odia|Odisha|Angul|Post Graduate|Full Time|Social service"
+   ]
+  },
+  "spk_d7695e9f": {
+   "gender": "Male",
+   "language": "Maithili",
+   "members": [
+    "Male|30-45|Maithili|Bihar|Samastipur|Doctoral (PhD) or higher level|Full Time|Education and Research"
+   ]
+  },
+  "spk_d8bba9d1": {
+   "gender": "Male",
+   "language": "Telugu",
+   "members": [
+    "Male|18-30|Telugu|Andhra Pradesh|Prakasam|Under Graduate Student|Full Time|Technology and Services"
+   ]
+  },
+  "spk_dafbe09f": {
+   "gender": "Female",
+   "language": "Hindi",
+   "members": [
+    "Female|18-30|Hindi|Rajasthan|Ajmer|Under Graduate Student|Other|Education and Research"
+   ]
+  },
+  "spk_db945b36": {
+   "gender": "Male",
+   "language": "Konkani",
+   "members": [
+    "Male|30-45|Konkani|Goa|North Goa|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_dedabc11": {
+   "gender": "Female",
+   "language": "Hindi",
+   "members": [
+    "Female|18-30|Hindi|Madhya Pradesh|Khandwa|Graduate|Full Time|Technology and Services"
+   ]
+  },
+  "spk_dee09790": {
+   "gender": "Male",
+   "language": "Sindhi",
+   "members": [
+    "Male|30-45|Sindhi|Rajasthan|Ajmer|Post Graduate|Part Time|Government"
+   ]
+  },
+  "spk_e0d921ec": {
+   "gender": "Male",
+   "language": "Maithili",
+   "members": [
+    "Male|30-45|Maithili|Bihar|Darbhanga|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_e4b8b423": {
+   "gender": "Male",
+   "language": "Bengali",
+   "members": [
+    "Male|30-45|Bengali|West Bengal|Kolkata|Graduate|Freelance|Entertainment"
+   ]
+  },
+  "spk_e4eb904a": {
+   "gender": "Male",
+   "language": "Dogri",
+   "members": [
+    "Male|30-45|Dogri|Jammu Kashmir|Jammu|Graduate|Full Time|Technology and Services"
+   ]
+  },
+  "spk_e8f1f190": {
+   "gender": "Male",
+   "language": "Malayalam",
+   "members": [
+    "Male|18-30|Malayalam|Kerala|Malappuram|Graduate|Full Time|Technology and Services"
+   ]
+  },
+  "spk_edfd2580": {
+   "gender": "Male",
+   "language": "Nepali",
+   "members": [
+    "Male|18-30|Nepali|West Bengal|Kalimpong|Post Graduate|Part Time|Social service"
+   ]
+  },
+  "spk_ee1953ea": {
+   "gender": "Female",
+   "language": "Nepali",
+   "members": [
+    "Female|30-45|Nepali|West Bengal|Kalimpong|Post Graduate|Full Time|Education and Research"
+   ]
+  },
+  "spk_f38c9437": {
+   "gender": "Female",
+   "language": "Nepali",
+   "members": [
+    "Female|18-30|Nepali|West Bengal|Darjeeling|Post Graduate|Other|Entertainment"
+   ]
+  },
+  "spk_f856d43f": {
+   "gender": "Female",
+   "language": "Marathi",
+   "members": [
+    "Female|45-60|Marathi|Maharashtra|Kolhapur|Post Graduate|Full Time|Technology and Services"
+   ]
+  },
+  "spk_ff955fc3": {
+   "gender": "Male",
+   "language": "Kashmiri",
+   "members": [
+    "Male|30-45|Kashmiri|Jammu Kashmir|Anantnag|Doctoral (PhD) or higher level|Full Time|Education and Research"
+   ]
+  },
+  "spk_ff9d0d9c": {
+   "gender": "Female",
+   "language": "Kannada",
+   "members": [
+    "Female|18-30|Kannada|Karnataka|Gulbarga|Senior Secondary Level at School (10+2)|Other|Education and Research"
+   ]
+  },
+  "spk_ffa717c9": {
+   "gender": "Male",
+   "language": "Odia",
+   "members": [
+    "Male|60+|Odia|Odisha|Sundergarh|Graduate|Freelance|Education and Research"
+   ]
+  }
+ },
+ "splits": {
+  "test": {
+   "hours": 1.814,
+   "n_speakers": 21,
+   "speakers": [
+    "spk_0d0e8d01",
+    "spk_10b078e1",
+    "spk_14fcb9cf",
+    "spk_1c02e1b8",
+    "spk_2690765a",
+    "spk_2bad677e",
+    "spk_4a0937d1",
+    "spk_51ac6648",
+    "spk_5b3a9022",
+    "spk_7ad518c5",
+    "spk_9da37fba",
+    "spk_9eff75b3",
+    "spk_a147992a",
+    "spk_aecf0bcf",
+    "spk_baa528d2",
+    "spk_bb3d8b08",
+    "spk_bb526278",
+    "spk_bc128eeb",
+    "spk_bd212ade",
+    "spk_f38c9437",
+    "spk_ffa717c9"
+   ],
+   "utterances": 1227
+  },
+  "train": {
+   "hours": 6.874,
+   "n_speakers": 79,
+   "speakers": [
+    "spk_02a2caaf",
+    "spk_0539cfea",
+    "spk_05f73314",
+    "spk_0805afb8",
+    "spk_0b883dad",
+    "spk_0dc085c3",
+    "spk_121e25d9",
+    "spk_12528a60",
+    "spk_14af7751",
+    "spk_1acd3db2",
+    "spk_1d0553d6",
+    "spk_1e0a19fc",
+    "spk_1e34483b",
+    "spk_24481cc0",
+    "spk_26f7b84c",
+    "spk_274b4017",
+    "spk_288f2d8a",
+    "spk_2b913129",
+    "spk_2da0c3ba",
+    "spk_2da3020c",
+    "spk_2da3dfb0",
+    "spk_31e597ed",
+    "spk_34c17636",
+    "spk_3a94c182",
+    "spk_3e392606",
+    "spk_495812d0",
+    "spk_53e56a62",
+    "spk_5413a12c",
+    "spk_5a07d783",
+    "spk_5ece4623",
+    "spk_5f96b2db",
+    "spk_603a2648",
+    "spk_65b1990e",
+    "spk_67b7161f",
+    "spk_6f4aff37",
+    "spk_76be7190",
+    "spk_76f95fda",
+    "spk_77a83a65",
+    "spk_7cbf88ae",
+    "spk_7e47e7f0",
+    "spk_8af921bc",
+    "spk_8f2b3ab1",
+    "spk_91c716a7",
+    "spk_9359be12",
+    "spk_98bbc429",
+    "spk_a327b8f2",
+    "spk_a4d7896e",
+    "spk_a5ebbad9",
+    "spk_a7ab6fb6",
+    "spk_a7c054e4",
+    "spk_a8239907",
+    "spk_a8f4c681",
+    "spk_b827cb29",
+    "spk_bbd062f3",
+    "spk_bc01b347",
+    "spk_c20439f5",
+    "spk_c26634cb",
+    "spk_c8daf25f",
+    "spk_caf65e20",
+    "spk_cc3bab09",
+    "spk_cd72a00c",
+    "spk_ce31f68c",
+    "spk_cf83f8a3",
+    "spk_cfd14342",
+    "spk_d6114749",
+    "spk_d7695e9f",
+    "spk_d8bba9d1",
+    "spk_dafbe09f",
+    "spk_db945b36",
+    "spk_dedabc11",
+    "spk_dee09790",
+    "spk_e0d921ec",
+    "spk_e4b8b423",
+    "spk_e4eb904a",
+    "spk_e8f1f190",
+    "spk_edfd2580",
+    "spk_ee1953ea",
+    "spk_f856d43f",
+    "spk_ff955fc3"
+   ],
+   "utterances": 4787
+  },
+  "val": {
+   "hours": 0.926,
+   "n_speakers": 11,
+   "speakers": [
+    "spk_114ff53b",
+    "spk_2411c230",
+    "spk_348de4c5",
+    "spk_3e416566",
+    "spk_513ce421",
+    "spk_68def7f0",
+    "spk_6ef20d2e",
+    "spk_70df50f0",
+    "spk_8d947860",
+    "spk_d486b727",
+    "spk_ff9d0d9c"
+   ],
+   "utterances": 642
+  }
+ },
+ "version": 1
+}

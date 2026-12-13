@@ -4,9 +4,9 @@ import json
 from pathlib import Path
 
 import pytest
-from svara.split import file_sha256, load_split, make_split, merge_near_duplicates
 
 from svara.policy import PolicyViolation, assert_speaker_disjoint, assert_train_split
+from svara.split import file_sha256, load_split, make_split, merge_near_duplicates
 
 ROOT = Path(__file__).resolve().parents[1]
 SPLIT_FILE = ROOT / "data/splits/svarah_split_v1.json"

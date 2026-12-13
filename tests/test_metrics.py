@@ -12,6 +12,7 @@ Whisper's EnglishTextNormalizer, as documented by these fixtures:
 import jiwer
 import pytest
 from svara.metrics import compute_wer, utterance_errors
+
 from svara.normalize import normalize
 
 FIXTURES = [  # (reference, hypothesis, expected normalized WER)
