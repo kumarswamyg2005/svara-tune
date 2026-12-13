@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+*.env
+# model weights and checkpoints never go in git
+runs/*/checkpoint-*/
+runs/*/adapter/
+*.safetensors
+*.bin
+*.pt
+# raw audio caches
+data/cache/
+data/shopping_mini/*.wav
+!data/shopping_mini/kumar_*.wav
+.DS_Store
