@@ -11,6 +11,28 @@ carve our own train/val/test. If the same speaker appears in train and test, the
 that voice and the test WER measures memorisation, not accent generalisation. That is the first
 thing a reviewer will check.
 
+## Finding that shaped this decision
+
+Svarah (revision `ebbf7777`) has **no speaker id column**. The filename ids
+(`<id>_f<id>_chunk_N.wav`) are per recording: 2,938 distinct ids, about one clip each. The only
+per-speaker signal is eight demographic fields: gender, age-group, primary_language,
+native_place_state, native_place_district, highest_qualification, job_category,
+occupation_domain. Together they give 115 unique combinations; the dataset card reports 117
+speakers. So:
+
+- At least two combinations contain two people. That is safe: those people stay in one split.
+- Five pairs of combinations differ in exactly one field (e.g. the same Dogri speaker from Jammu
+  listed once as "Graduate" and once as "Under Graduate Student"). These could be one person
+  with inconsistent metadata, which would leak if the two landed in different splits.
+
+**Pseudo-speaker key:** the eight-field combination, with combinations that differ in exactly one
+field merged into one group (union-find), except where the differing field is gender. This gives
+roughly 111 groups. Merging can only put more audio in the same split, never split a person, so
+it errs on the side of no leakage. Remaining risk: one person whose metadata differs in two or
+more fields. We judge that unlikely and state it as a limitation.
+
+In the rest of this project "speaker" means this pseudo-speaker group.
+
 ## Decision
 
 Split by speaker, 70/10/20 of speakers for train/val/test, seed 42, stratified by native
@@ -53,4 +75,5 @@ speaker-level bootstrap (ADR-0003, invariant 7) makes the width visible.
 
 ## Action Items
 1. [ ] split.py: build, write, load, hash; disjointness asserted on load.
-2. [ ] tests: no overlap, determinism, every split non-empty, accent coverage in test.
+2. [ ] split.py: merge near-duplicate metadata tuples into pseudo-speakers.
+3. [ ] tests: no overlap, determinism, every split non-empty, accent coverage in test.
