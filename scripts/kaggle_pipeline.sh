@@ -3,6 +3,8 @@
 #   bash scripts/kaggle_pipeline.sh [baselines|sanity|train|finetuned|all]
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Kaggle gives "T4 x2". Use one card: two would make Trainer double the effective batch (32 -> 64).
+export CUDA_VISIBLE_DEVICES=0
 EVAL="uv run python scripts/evaluate.py"
 ADAPTER=runs/lora_small_r32_s42/adapter
 SETS="val test librispeech"
