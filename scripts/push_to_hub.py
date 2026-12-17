@@ -47,7 +47,12 @@ def headline(runs) -> dict:
     }
 
 
-def model_card(h: dict, repo_id: str, space_id: str) -> str:
+def model_card(h: dict, repo_id: str, space_id: str | None) -> str:
+    demo_line = (
+        f"Demo: https://huggingface.co/spaces/{space_id}."
+        if space_id
+        else "A side-by-side demo (stock vs adapted) runs locally: see the repo README."
+    )
     ci = lambda c: f"{pct(c[0])}–{pct(c[1])}"  # noqa: E731
     return f"""---
 license: cc-by-4.0
@@ -64,8 +69,7 @@ tags: [whisper, lora, indian-english, accented-speech]
 A LoRA adapter (r=32, alpha=64, ~13M trained parameters, 5.1% of the model) for
 `openai/whisper-small`, trained on a speaker-held-out split of
 [Svarah](https://huggingface.co/datasets/ai4bharat/Svarah) (AI4Bharat, CC BY 4.0).
-Code, split file and every per-clip prediction: {GITHUB}. Demo:
-https://huggingface.co/spaces/{space_id}.
+Code, split file and every per-clip prediction: {GITHUB}. {demo_line}
 
 ## Results (Svarah test, {h["n_speakers"]} held-out speaker groups, {h["n_clips"]} clips)
 
@@ -158,11 +162,16 @@ def main():
     ap.add_argument("--repo-id", default="ks12G55/whisper-small-svarah-lora")
     ap.add_argument("--space-id", default="ks12G55/svara-tune-demo")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument(
+        "--with-space",
+        action="store_true",
+        help="also publish the Gradio Space (needs Hugging Face PRO for CPU hosting)",
+    )
     a = ap.parse_args()
 
     runs = load_runs(ROOT / "runs")
     h = headline(runs)
-    card = model_card(h, a.repo_id, a.space_id)
+    card = model_card(h, a.repo_id, a.space_id if a.with_space else None)
     (ADAPTER_DIR / "README.md").write_text(card)
     demo_assets(runs, h, a.repo_id)
     print(f"built model card ({ADAPTER_DIR / 'README.md'}) and demo assets ({DEMO_DIR})")
@@ -178,6 +187,9 @@ def main():
         folder_path=ADAPTER_DIR,
         commit_message="svara-tune LoRA adapter (best val checkpoint, step 800)",
     )
+    print(f"https://huggingface.co/{a.repo_id}")
+    if not a.with_space:
+        return
     api.create_repo(a.space_id, repo_type="space", space_sdk="gradio", exist_ok=True)
     api.upload_folder(
         repo_id=a.space_id,
@@ -185,7 +197,7 @@ def main():
         folder_path=DEMO_DIR,
         commit_message="svara-tune demo",
     )
-    print(f"https://huggingface.co/{a.repo_id}\nhttps://huggingface.co/spaces/{a.space_id}")
+    print(f"https://huggingface.co/spaces/{a.space_id}")
 
 
 if __name__ == "__main__":

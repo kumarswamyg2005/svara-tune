@@ -13,7 +13,7 @@ rebuilt from demographic metadata. The full report, including every clip where o
 is in [reports/RESULTS.md](reports/RESULTS.md).
 
 - Adapter and model card: https://huggingface.co/ks12G55/whisper-small-svarah-lora
-- Demo (stock vs fine-tuned, side by side): https://huggingface.co/spaces/ks12G55/svara-tune-demo
+- Demo (stock vs fine-tuned, side by side): runs locally, see [Demo](#demo) below
 
 ## Results
 
@@ -70,6 +70,19 @@ uv run python scripts/evaluate.py --model openai/whisper-small \
 uv run python scripts/train.py --config configs/lora_small.yaml --sanity
 uv run python scripts/push_to_hub.py --dry-run    # builds model card + demo assets only
 ```
+
+## Demo
+
+A Gradio app that transcribes your recording, an upload, or one of three random Svarah test
+clips with both models, and underlines the words where they differ. It loads the adapter from
+the Hub; on a laptop CPU each clip takes about 15 s.
+
+```bash
+uv run --with gradio==6.17.3 python demo/app.py      # then open http://127.0.0.1:7860
+```
+
+It is not hosted: Hugging Face now needs a paid plan to run Gradio Spaces on CPU.
+`demo/` is ready to publish as a Space (`scripts/push_to_hub.py --with-space`) if that changes.
 
 ## Use the adapter
 
