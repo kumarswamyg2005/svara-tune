@@ -58,7 +58,10 @@ def load_runs(runs_dir: Path) -> dict:
         if kind is None:
             raise PolicyViolation(f"unexpected model in {p}; add it to report.py, don't drop it")
         preds = [json.loads(x) for x in (p.parent / "predictions.jsonl").read_text().splitlines()]
-        out[(r["eval_set"], kind)] = (r, preds)
+        key = (r["eval_set"], kind)
+        if key in out:  # invariant 6: never let one result silently replace another
+            raise PolicyViolation(f"two results for {key}: {out[key][0]['run_id']}, {r['run_id']}")
+        out[key] = (r, preds)
     check_compatible(results)
     check_provenance(results)
     return out
@@ -169,6 +172,7 @@ def _style():
             "figure.facecolor": "white",
             "axes.facecolor": "white",
             "svg.fonttype": "none",
+            "svg.hashsalt": "svara-tune",  # stable SVG ids, so re-running gives identical files
         }
     )
     return plt
@@ -176,7 +180,8 @@ def _style():
 
 def _save(fig, out_dir: Path, name: str):
     for ext in ("png", "svg"):
-        fig.savefig(out_dir / f"{name}.{ext}", dpi=200, bbox_inches="tight")
+        meta = {"Date": None} if ext == "svg" else {}
+        fig.savefig(out_dir / f"{name}.{ext}", dpi=200, bbox_inches="tight", metadata=meta)
 
 
 def chart_groups(rows: dict, title: str, out_dir: Path, name: str):
@@ -498,6 +503,12 @@ def build(runs_dir: Path = ROOT / "runs", out: Path = ROOT / "reports") -> str:
         "lrlll",
     )
 
+    dirty_note = (
+        "The results are stamped `-dirty` because the commit check at the time also counted "
+        "the run's own untracked output files in `runs/`; it now ignores untracked files."
+        if tb["provenance"]["git_commit"].endswith("-dirty")
+        else ""
+    )
     fl = split_info["filter"]
     s = split_info["splits"]
     md = f"""# Results: whisper-small + LoRA on Indian-accented English
@@ -507,6 +518,7 @@ Every number below is produced by `uv run python scripts/report.py` from the com
 (config hash `{tb["decode_config_hash"]}`: English, transcribe, greedy, no timestamps,
 max 225 new tokens), the same Whisper `EnglishTextNormalizer`, and the same clips. All models
 were run on a Kaggle Tesla T4 in fp16 (git commit `{tb["provenance"]["git_commit"][:7]}`).
+{dirty_note}
 
 ## Summary
 

@@ -42,14 +42,17 @@ def paired_bootstrap(base, ours, n_resamples=BOOTSTRAP_RESAMPLES, seed=SEED, lev
     wb, wo = eb[idx].sum(1) / n[idx].sum(1), eo[idx].sum(1) / n[idx].sum(1)
     base_wer, ours_wer = eb.sum() / n.sum(), eo.sum() / n.sum()
     lo, hi = _interval(wo - wb, level)
-    rel_lo, rel_hi = _interval((wo - wb) / wb, level)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        rel = (wo - wb) / wb
+    rel = rel[np.isfinite(rel)]  # resamples where stock WER is 0 have no relative change
+    rel_lo, rel_hi = _interval(rel, level) if rel.size else (float("nan"), float("nan"))
     return {
         "base_wer": float(base_wer),
         "ours_wer": float(ours_wer),
         "delta": float(ours_wer - base_wer),
         "delta_lo": lo,
         "delta_hi": hi,
-        "rel_delta": float((ours_wer - base_wer) / base_wer),
+        "rel_delta": float((ours_wer - base_wer) / base_wer) if base_wer else float("nan"),
         "rel_lo": rel_lo,
         "rel_hi": rel_hi,
         "significant": not (lo <= 0 <= hi),

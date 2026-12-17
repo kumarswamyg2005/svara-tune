@@ -5,6 +5,7 @@ Every number below is produced by `uv run python scripts/report.py` from the com
 (config hash `0bfc9499a97ac277`: English, transcribe, greedy, no timestamps,
 max 225 new tokens), the same Whisper `EnglishTextNormalizer`, and the same clips. All models
 were run on a Kaggle Tesla T4 in fp16 (git commit `c327704`).
+The results are stamped `-dirty` because the commit check at the time also counted the run's own untracked output files in `runs/`; it now ignores untracked files.
 
 ## Summary
 

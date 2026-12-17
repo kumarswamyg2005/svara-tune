@@ -61,7 +61,9 @@ def run_id(eval_set: str, model_id: str, adapter: str | None) -> str:
 def _git_commit() -> str:
     try:
         out = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
-        dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True)
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, capture_output=True
+        )
         return out.stdout.strip() + ("-dirty" if dirty.stdout.strip() else "")
     except OSError:
         return "unknown"
@@ -101,6 +103,7 @@ def load_eval_set(name: str, manifest: Path | None = None) -> tuple[list[dict], 
                 manifest.relative_to(ROOT) if manifest.is_relative_to(ROOT) else manifest
             ),
             "manifest_sha256": file_sha256(manifest),
+            "dataset_revision": "manifest sha256 " + file_sha256(manifest)[:16],
         }
     else:
         raise ValueError(f"unknown eval set {name!r}; choose from {EVAL_SETS}")
