@@ -1,0 +1,50 @@
+{
+ "run_id": "val__openai-whisper-small",
+ "eval_set": "val",
+ "model_id": "openai/whisper-small",
+ "adapter": null,
+ "adapter_version": null,
+ "params_trained": 0,
+ "n_utterances": 642,
+ "n_speakers": 11,
+ "hours": 0.926,
+ "wer": 0.10007513148009016,
+ "wer_ci95": [
+  0.06900814113994953,
+  0.15616169653052595
+ ],
+ "raw_wer": 0.20245120290512936,
+ "cer": 0.05336097773897861,
+ "n_hallucinations": 8,
+ "decode_seconds": 51.6,
+ "decode_config": {
+  "language": "en",
+  "task": "transcribe",
+  "num_beams": 1,
+  "do_sample": false,
+  "return_timestamps": false,
+  "max_new_tokens": 225,
+  "sampling_rate": 16000,
+  "features": "model's own WhisperFeatureExtractor, padded to 30 s",
+  "cuda_dtype": "float16"
+ },
+ "decode_config_hash": "0bfc9499a97ac277",
+ "normalizer": "transformers EnglishTextNormalizer + vendored whisper spelling map",
+ "max_clip_seconds": 30.0,
+ "provenance": {
+  "dataset": "ai4bharat/Svarah",
+  "dataset_revision": "ebbf7777fe771490696a3f7b007097606fa8c924",
+  "split_sha256": "f42ca60efef5dd4caf62472859bae38b8b1cfc9428a822fc505d76ddb4608d4b",
+  "seed": 42,
+  "limit": null,
+  "device": "Tesla T4",
+  "git_commit": "c327704ec91d70b0aca7986a14a6c1b27db60e68-dirty",
+  "versions": {
+   "python": "3.11.18",
+   "torch": "2.8.0",
+   "transformers": "4.57.6",
+   "peft": "0.22.0",
+   "jiwer": "4.0.0"
+  }
+ }
+}

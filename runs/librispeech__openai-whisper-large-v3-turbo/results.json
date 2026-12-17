@@ -1,0 +1,50 @@
+{
+ "run_id": "librispeech__openai-whisper-large-v3-turbo",
+ "eval_set": "librispeech",
+ "model_id": "openai/whisper-large-v3-turbo",
+ "adapter": null,
+ "adapter_version": null,
+ "params_trained": 0,
+ "n_utterances": 497,
+ "n_speakers": 40,
+ "hours": 1.042,
+ "wer": 0.017945007235890015,
+ "wer_ci95": [
+  0.014071206001736034,
+  0.022687867157610786
+ ],
+ "raw_wer": 0.992517006802721,
+ "cer": 0.006939751995178698,
+ "n_hallucinations": 0,
+ "decode_seconds": 117.6,
+ "decode_config": {
+  "language": "en",
+  "task": "transcribe",
+  "num_beams": 1,
+  "do_sample": false,
+  "return_timestamps": false,
+  "max_new_tokens": 225,
+  "sampling_rate": 16000,
+  "features": "model's own WhisperFeatureExtractor, padded to 30 s",
+  "cuda_dtype": "float16"
+ },
+ "decode_config_hash": "0bfc9499a97ac277",
+ "normalizer": "transformers EnglishTextNormalizer + vendored whisper spelling map",
+ "max_clip_seconds": 30.0,
+ "provenance": {
+  "dataset": "openslr/librispeech_asr",
+  "dataset_revision": "71cacbfb7e2354c4226d01e70d77d5fca3d04ba1",
+  "ids_sha256": "fd2c476c52d6f29efbf99f3af1971cc199acbd8af1570da348d59b614a4880d1",
+  "seed": 42,
+  "limit": null,
+  "device": "Tesla T4",
+  "git_commit": "c327704ec91d70b0aca7986a14a6c1b27db60e68-dirty",
+  "versions": {
+   "python": "3.11.18",
+   "torch": "2.8.0",
+   "transformers": "4.57.6",
+   "peft": "0.22.0",
+   "jiwer": "4.0.0"
+  }
+ }
+}

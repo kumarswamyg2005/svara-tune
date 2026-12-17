@@ -1,0 +1,7 @@
+{
+ "best_checkpoint": "/kaggle/working/svara-tune/runs/sanity_50/checkpoint-50",
+ "best_val_wer": 0.0715251690458302,
+ "global_step": 50,
+ "trainable_params": 12976128,
+ "total_params": 254711040
+}

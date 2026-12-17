@@ -1,0 +1,7 @@
+{
+ "best_checkpoint": "/kaggle/working/svara-tune/runs/lora_small_r32_s42/checkpoint-800",
+ "best_val_wer": 0.0608564988730278,
+ "global_step": 900,
+ "trainable_params": 12976128,
+ "total_params": 254711040
+}
