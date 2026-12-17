@@ -51,7 +51,8 @@ def model_card(h: dict, repo_id: str, space_id: str | None) -> str:
     demo_line = (
         f"Demo: https://huggingface.co/spaces/{space_id}."
         if space_id
-        else "A side-by-side demo (stock vs adapted) runs locally: see the repo README."
+        else "Try both models side by side in your browser (8-bit ONNX copies): "
+        "https://huggingface.co/spaces/ks12G55/svara-tune."
     )
     ci = lambda c: f"{pct(c[0])}–{pct(c[1])}"  # noqa: E731
     return f"""---

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>svara-tune · Whisper-small + LoRA on Indian-accented English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0F1115; --panel: #151820; --line: #262A33; --ink: #E6E6E6; --muted: #8A8F98;
+    --ours: #2F9E8F; --base: #8A8F98; --bad: #C8553D;
+    --mono: 'JetBrains Mono', ui-monospace, monospace; --sans: Inter, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans); }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+  a { color: var(--ours); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1 { font-size: 24px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 18px; font-weight: 600; margin: 56px 0 12px; padding-top: 18px;
+       border-top: 1px solid var(--line); }
+  h3 { font-size: 15px; font-weight: 600; margin: 24px 0 8px; }
+  p { margin: 0 0 12px; max-width: 72ch; }
+  .muted { color: var(--muted); }
+  .mono, .num, td.r, .tx { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .headline { font-family: var(--mono); font-size: 15px; margin: 10px 0 4px; }
+  .headline b { font-weight: 500; }
+  .links a { margin-right: 18px; font-size: 14px; }
+  nav { margin: 18px 0 0; font-size: 14px; }
+  nav a { color: var(--muted); margin-right: 16px; }
+
+  /* test bench */
+  .bench { border: 1px solid var(--line); border-radius: 4px; padding: 16px; background: var(--panel); }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button, select, label.file {
+    font: 500 14px var(--sans); color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 4px; padding: 8px 14px; cursor: pointer; }
+  button:hover:not(:disabled), label.file:hover, select:hover { border-color: var(--muted); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: var(--ours); border-color: var(--ours); color: #0F1115; }
+  button.rec { border-color: var(--bad); }
+  button.rec.on { background: var(--bad); color: #0F1115; }
+  input[type=file] { display: none; }
+  audio { width: 100%; margin-top: 12px; height: 36px; }
+  .status { font: 13px var(--mono); color: var(--muted); margin-top: 10px; min-height: 20px; white-space: pre-line; }
+  .bar { height: 3px; background: var(--line); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--ours); transition: width .2s; }
+  .ref { font: 13px var(--mono); color: var(--muted); margin-top: 14px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .col-label { font-size: 13px; color: var(--base); margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .col-label.ours { color: var(--ours); }
+  .tx { min-height: 96px; border: 1px solid var(--line); border-radius: 4px; padding: 12px;
+        font-size: 15px; line-height: 1.6; background: var(--bg); }
+  .tx u { text-decoration-color: var(--bad); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+  /* pipeline */
+  .pipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 8px; }
+  .step { border: 1px solid var(--line); border-radius: 4px; padding: 12px; margin-right: 18px;
+          position: relative; background: var(--panel); }
+  .step:not(:last-child)::after { content: ""; position: absolute; right: -14px; top: 50%;
+          width: 10px; border-top: 1px solid var(--muted); }
+  .step:last-child { margin-right: 0; }
+  .step .k { font: 12px var(--mono); color: var(--muted); }
+  .step .t { font-weight: 600; margin: 2px 0 6px; }
+  .step .d { font-size: 13px; color: #B9BDC4; line-height: 1.5; }
+  .guard { font: 12px var(--mono); color: var(--ours); margin-top: 8px; }
+
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 4px; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 500; color: var(--muted); font-size: 13px; }
+  td.r, th.r { text-align: right; }
+  tr.ours td:first-child { color: var(--ours); font-weight: 500; }
+  .worse { color: var(--bad); }
+  figure { margin: 16px 0; background: #FFFFFF; border-radius: 4px; padding: 12px; }
+  figure img { width: 100%; display: block; }
+  figcaption { color: #4A4F57; font-size: 13px; margin-top: 6px; }
+  ul { padding-left: 20px; max-width: 74ch; } li { margin-bottom: 6px; }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
+           font-size: 13px; color: var(--muted); }
+  @media (max-width: 760px) {
+    .cols { grid-template-columns: 1fr; }
+    .pipe { grid-template-columns: 1fr; gap: 10px; }
+    .step { margin-right: 0; } .step::after { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>svara-tune <span class="muted">·</span> Whisper-small + LoRA on Indian-accented English</h1>
+    <div class="headline" id="headline">loading numbers…</div>
+    <div class="links">
+      <a id="lnk-repo" href="#">code</a><a id="lnk-results" href="#">full results</a>
+      <a id="lnk-model" href="#">adapter on Hugging Face</a>
+    </div>
+    <nav><a href="#try">Try it</a><a href="#how">How it works</a><a href="#results">Results</a>
+      <a href="#fair">Fairness checks</a><a href="#limits">Limitations</a></nav>
+  </header>
+
+  <h2 id="try">Try it</h2>
+  <p>Record yourself, upload a file, or pick a clip from the Svarah test set. Both models run in
+    your browser; nothing is uploaded. The first run downloads both models
+    (<span id="dl-size" class="mono">about 750 MB</span>) and caches them, so later runs start at once.</p>
+  <div class="bench">
+    <div class="controls">
+      <button id="btn-rec" class="rec">Record</button>
+      <label class="file">Upload audio<input id="file" type="file" accept="audio/*"></label>
+      <select id="sample"><option value="">or pick a Svarah test clip</option></select>
+      <button id="btn-run" class="primary" disabled>Transcribe with both models</button>
+    </div>
+    <audio id="player" controls hidden></audio>
+    <div class="status" id="status">No audio yet.</div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="ref" id="ref"></div>
+    <div class="cols">
+      <div><div class="col-label"><span>Stock whisper-small</span><span id="t-base"></span></div>
+        <div class="tx" id="out-base"></div></div>
+      <div><div class="col-label ours"><span>Fine-tuned (ours)</span><span id="t-ours"></span></div>
+        <div class="tx" id="out-ours"></div></div>
+    </div>
+    <div class="note">Underlined words differ between the two transcripts. Clips are cut at 30 s,
+      Whisper's window. The browser models are 8-bit versions of the ones scored in the report
+      (<span id="q8-note">checked against them below</span>), decoded the same way: English, greedy,
+      no timestamps, at most 225 new tokens.</div>
+  </div>
+
+  <h2 id="how">How it works</h2>
+  <p>Five steps, each one command in the repo. The green line under each step is the rule that
+    step enforces, so the before/after comparison stays fair.</p>
+  <div class="pipe">
+    <div class="step"><div class="k">1 · data</div><div class="t">Svarah</div>
+      <div class="d">9.6 h of Indian-accented English from AI4Bharat: 117 speakers, 19 native
+        languages, read and spontaneous speech. Audio decoded to 16 kHz mono.</div>
+      <div class="guard">clips &gt; 30 s dropped for every model</div></div>
+    <div class="step"><div class="k">2 · split</div><div class="t">By speaker</div>
+      <div class="d">Svarah has no speaker ids, so speakers are rebuilt from 8 metadata fields.
+        <span class="mono" id="split-line">79 / 11 / 21</span> groups for train / val / test,
+        stratified by native language.</div>
+      <div class="guard">no speaker in two splits</div></div>
+    <div class="step"><div class="k">3 · train</div><div class="t">LoRA, r = 32</div>
+      <div class="d">13M trainable weights (5.1%) on attention and feed-forward layers.
+        900 steps on a free Kaggle T4. Best checkpoint picked on val.</div>
+      <div class="guard">test never seen in training</div></div>
+    <div class="step"><div class="k">4 · evaluate</div><div class="t">Same protocol</div>
+      <div class="d">Stock small, large-v3-turbo and ours, all with one decoding function,
+        Whisper's text normalizer and one WER function.</div>
+      <div class="guard">decode-config hash checked</div></div>
+    <div class="step"><div class="k">5 · report</div><div class="t">With uncertainty</div>
+      <div class="d">95% CIs from resampling speakers 1,000 times. Every clip's output is
+        committed; examples are random, not picked.</div>
+      <div class="guard">"not significant" when CI crosses 0</div></div>
+  </div>
+
+  <h2 id="results">Results</h2>
+  <p id="summary" class="muted">loading…</p>
+  <table id="tbl-head"></table>
+  <h3>Change against each reference</h3>
+  <table id="tbl-comp"></table>
+  <figure><img src="figures/ci_wer_change.png" alt="WER change with 95% confidence intervals for each comparison">
+    <figcaption>Points left of zero mean ours made fewer errors. A bar that crosses zero is not significant.</figcaption></figure>
+  <figure><img src="figures/groups_language.png" alt="WER by native language, stock versus ours">
+    <figcaption>One or two test speakers per language, so each row is a person or two, not an accent group.</figcaption></figure>
+  <figure><img src="figures/training_val_wer.png" alt="Validation WER by training step">
+    <figcaption>Val WER at each check during training; the best checkpoint (step 800) is the one evaluated.</figcaption></figure>
+
+  <h3>Why the test interval is so wide</h3>
+  <p>Greedy decoding has no guard against loops. On a few short clips a model repeats a phrase
+    until the 225-token limit, which adds 200+ errors to one clip. Stock whisper-small does it on
+    one test clip (225 errors) and ours on another (221 errors). In the totals they nearly cancel,
+    but they make per-speaker error rates very uneven, and that widens the CI.</p>
+
+  <h2 id="fair">Fairness checks</h2>
+  <ul>
+    <li><b>No voice leaks.</b> The split is committed as a file and checked every time it is loaded.</li>
+    <li><b>Test is held back.</b> Training code refuses to load it; the checkpoint is chosen on val.</li>
+    <li><b>Identical scoring.</b> One decoding function, one normalizer, one WER function for every
+      model. Each result stores a hash of the decoding settings, and the report refuses to mix them.</li>
+    <li><b>Traceable numbers.</b> Every result records the model, adapter hash, data revision, split
+      hash, library versions and git commit, next to every clip's transcript.</li>
+    <li><b>Nothing dropped.</b> Worse results stay in, like LibriSpeech getting worse.</li>
+  </ul>
+
+  <h2 id="limits">What it is bad at</h2>
+  <ul id="limits-list">
+    <li>The test gain is not significant: only 21 held-out speaker groups and 1.8 h of audio.</li>
+    <li>It got worse on general English (LibriSpeech), and that drop is significant.</li>
+    <li>Stock whisper-large-v3-turbo, about 3x bigger, still beats it on the same test set.</li>
+    <li>Speakers are rebuilt from metadata; someone whose metadata differs in 2+ fields could appear in two splits.</li>
+    <li>One training seed. An earlier identical run scored 7.8% on test, so runs vary a lot.</li>
+    <li>Not tested on Hinglish, product names, or noisy phone audio.</li>
+  </ul>
+
+  <footer>
+    Data: <a href="https://huggingface.co/datasets/ai4bharat/Svarah">Svarah</a> (CC BY 4.0, © AI4Bharat;
+    the sample clips come from its test split) and LibriSpeech (CC BY 4.0). Base model
+    openai/whisper-small (Apache 2.0). Code MIT. Built by Kumaraswamy.
+  </footer>
+</main>
+
+<script type="module">
+import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';
+env.allowLocalModels = false;
+env.backends.onnx.wasm.proxy = true;   // run inference off the main thread so the page stays responsive
+
+const $ = (id) => document.getElementById(id);
+const D = await (await fetch('data.json')).json();
+const SAMPLES = await (await fetch('samples/samples.json')).json();
+const pct = (x) => (100 * x).toFixed(1) + '%';
+const pts = (x) => (x >= 0 ? '+' : '') + (100 * x).toFixed(1);
+
+// ---------- numbers (all from data.json, built from the committed results) ----------
+const h = D.headline;
+$('headline').innerHTML = `WER on Svarah test: <b>${pct(h.base_wer)} → ${pct(h.ours_wer)}</b>
+  <span class="muted">(${pts(h.delta)} pts, 95% CI ${pts(h.delta_ci[0])} to ${pts(h.delta_ci[1])},
+  ${h.verdict}; ${h.n_speakers} held-out speaker groups)</span>`;
+$('lnk-repo').href = D.github; $('lnk-results').href = D.github + '/blob/main/reports/RESULTS.md';
+$('lnk-model').href = 'https://huggingface.co/' + D.adapter_id;
+$('summary').className = '';
+$('summary').textContent = `On ${h.n_speakers} speaker groups it never saw (${h.n_clips} clips), WER went from
+  ${pct(h.base_wer)} to ${pct(h.ours_wer)}. The 95% CI of that change crosses zero, so it is ${h.verdict}.
+  On LibriSpeech, general English, it got worse: ${pct(h.ls_base)} to ${pct(h.ls_ours)} (${h.ls_verdict}).`;
+
+const ci = (c) => `<span class="muted">(${pct(c[0])}–${pct(c[1])})</span>`;
+$('tbl-head').innerHTML = `<tr><th>Model</th><th class="r">Svarah test WER (95% CI)</th>
+  <th class="r">LibriSpeech-500 WER</th><th class="r">Weights trained</th></tr>` +
+  D.models.map((m) => `<tr class="${m.ours ? 'ours' : ''}"><td>${m.name}</td>
+    <td class="r">${pct(m.test)} ${ci(m.test_ci)}</td><td class="r">${pct(m.ls)}</td>
+    <td class="r">${m.params}</td></tr>`).join('');
+$('tbl-comp').innerHTML = `<tr><th>Comparison</th><th class="r">Reference</th><th class="r">Ours</th>
+  <th class="r">Change, pts (95% CI)</th><th>Verdict</th></tr>` +
+  D.comparisons.map((c) => `<tr><td>${c.label}</td><td class="r">${pct(c.base)}</td>
+    <td class="r">${pct(c.ours)}</td><td class="r">${pts(c.delta)} (${pts(c.lo)} to ${pts(c.hi)})</td>
+    <td class="${c.verdict.includes('worse') ? 'worse' : ''}">${c.verdict}</td></tr>`).join('');
+$('split-line').textContent = D.split;
+if (D.browser_check) {
+  const b = D.browser_check;
+  const cost = (q, f) => (100 * (q - f)).toFixed(1);
+  $('q8-note').textContent = `on ${b.n_clips} random test clips the 8-bit models score ${pct(b.stock_q8)}
+    (stock) and ${pct(b.ours_q8)} (ours), against ${pct(b.stock_fp16)} and ${pct(b.ours_fp16)} for the
+    GPU versions. 8-bit costs stock ${cost(b.stock_q8, b.stock_fp16)} pts and ours
+    ${cost(b.ours_q8, b.ours_fp16)} pts here, so the browser gap looks a little larger than the
+    report's`;
+}
+for (const s of SAMPLES) $('sample').add(new Option(`${s.file} · ${s.language} speaker`, s.file));
+
+// ---------- audio in ----------
+let audio = null, refText = '';
+const setAudio = async (blob, ref = '') => {
+  const ctx = new AudioContext({ sampleRate: 16000 });
+  const buf = await ctx.decodeAudioData(await blob.arrayBuffer());
+  let x = buf.getChannelData(0);
+  if (buf.numberOfChannels > 1) {                     // downmix to mono
+    const y = buf.getChannelData(1); x = x.map((v, i) => (v + y[i]) / 2);
+  }
+  audio = x.slice(0, 30 * 16000); refText = ref;
+  $('player').src = URL.createObjectURL(blob); $('player').hidden = false;
+  $('ref').textContent = ref ? 'Reference: ' + ref : '';
+  $('out-base').innerHTML = $('out-ours').innerHTML = ''; $('t-base').textContent = $('t-ours').textContent = '';
+  $('status').textContent = `${(x.length / 16000).toFixed(1)} s of audio ready${x.length > 30 * 16000 ? ' (cut to 30 s)' : ''}.`;
+  $('btn-run').disabled = false;
+};
+$('file').onchange = (e) => e.target.files[0] && setAudio(e.target.files[0]);
+$('sample').onchange = async (e) => {
+  const s = SAMPLES.find((x) => x.file === e.target.value); if (!s) return;
+  setAudio(await (await fetch('samples/' + s.file)).blob(), s.reference);
+};
+let rec = null;
+$('btn-rec').onclick = async () => {
+  if (rec) { rec.stop(); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch { $('status').textContent = 'Microphone blocked. Allow it in the browser, or upload a file.'; return; }
+  const chunks = []; rec = new MediaRecorder(stream);
+  rec.ondataavailable = (e) => chunks.push(e.data);
+  rec.onstop = () => {
+    stream.getTracks().forEach((t) => t.stop()); rec = null;
+    $('btn-rec').textContent = 'Record'; $('btn-rec').classList.remove('on');
+    setAudio(new Blob(chunks, { type: chunks[0]?.type || 'audio/webm' }));
+  };
+  rec.start(); $('btn-rec').textContent = 'Stop'; $('btn-rec').classList.add('on');
+  $('status').textContent = 'Recording… press Stop when done (30 s max is used).';
+};
+
+// ---------- models ----------
+const models = {};
+const load = async (key, id, label) => {
+  if (models[key]) return models[key];
+  const files = {};
+  models[key] = await pipeline('automatic-speech-recognition', id, {
+    dtype: { encoder_model: 'q8', decoder_model_merged: 'q8' }, device: 'wasm',
+    progress_callback: (p) => {
+      if (p.status !== 'progress' || !p.total) return;
+      files[p.file] = [p.loaded, p.total];
+      const [l, t] = Object.values(files).reduce((a, v) => [a[0] + v[0], a[1] + v[1]], [0, 0]);
+      $('bar').style.width = (100 * l / t).toFixed(1) + '%';
+      $('status').textContent = `Downloading ${label}: ${(l / 1e6).toFixed(0)} / ${(t / 1e6).toFixed(0)} MB (cached after the first time)`;
+    },
+  });
+  return models[key];
+};
+const decode = async (asr) => (await asr(audio, {
+  language: 'english', task: 'transcribe', return_timestamps: false, max_new_tokens: 225,
+  num_beams: 1, do_sample: false,
+})).text.trim();
+
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const norm = (w) => w.toLowerCase().replace(/[.,?!;:"]/g, '');
+function marked(a, b) {            // underline words of `a` not matched in `b` (LCS word diff)
+  const A = a.split(/\s+/).filter(Boolean), B = b.split(/\s+/).filter(Boolean);
+  const L = Array.from({ length: A.length + 1 }, () => new Array(B.length + 1).fill(0));
+  for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--)
+    L[i][j] = norm(A[i]) === norm(B[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = []; let i = 0, j = 0;
+  while (i < A.length) {
+    if (j < B.length && norm(A[i]) === norm(B[j])) { out.push(esc(A[i])); i++; j++; }
+    else if (j < B.length && L[i][j + 1] >= L[i + 1][j]) j++;
+    else { out.push(`<u>${esc(A[i])}</u>`); i++; }
+  }
+  return out.join(' ') || '<span class="muted">(empty)</span>';
+}
+
+$('btn-run').onclick = async () => {
+  $('btn-run').disabled = true;
+  try {
+    const stock = await load('base', D.onnx.stock, 'stock whisper-small');
+    const ours = await load('ours', D.onnx.ours, 'fine-tuned model');
+    $('bar').style.width = '100%';
+    $('status').textContent = 'Transcribing with stock whisper-small…';
+    let t = performance.now(); const sb = await decode(stock);
+    $('t-base').textContent = ((performance.now() - t) / 1000).toFixed(1) + ' s';
+    $('out-base').innerHTML = esc(sb);
+    $('status').textContent = 'Transcribing with the fine-tuned model…';
+    t = performance.now(); const so = await decode(ours);
+    $('t-ours').textContent = ((performance.now() - t) / 1000).toFixed(1) + ' s';
+    $('out-base').innerHTML = marked(sb, so); $('out-ours').innerHTML = marked(so, sb);
+    $('status').textContent = 'Done.' + (refText ? ' The reference transcript is shown above.' : '');
+  } catch (e) {
+    console.error(e); $('status').textContent = 'Something failed: ' + e.message;
+  } finally { $('btn-run').disabled = false; }
+};
+</script>
+</body>
+</html>

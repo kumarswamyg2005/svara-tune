@@ -16,3 +16,7 @@ data/cache/
 data/shopping_mini/*.wav
 !data/shopping_mini/kumar_*.wav
 .DS_Store
+
+# copied in by scripts/build_site.py
+site/figures/
+site/samples/

@@ -1,0 +1,118 @@
+{
+ "headline": {
+  "base_wer": 0.10501623962468423,
+  "base_ci": [
+   0.0714080660832494,
+   0.15055660906373014
+  ],
+  "ours_wer": 0.09252977264525442,
+  "ours_ci": [
+   0.057183819364563994,
+   0.140463814769126
+  ],
+  "delta": -0.012486466979429817,
+  "delta_ci": [
+   -0.06748382999632331,
+   0.027131401190770982
+  ],
+  "verdict": "not significant",
+  "n_speakers": 21,
+  "n_clips": 1227,
+  "turbo_wer": 0.07224828581739444,
+  "ls_base": 0.02894356005788712,
+  "ls_ours": 0.04013506994693681,
+  "ls_verdict": "significant, worse",
+  "decode_config_hash": "0bfc9499a97ac277"
+ },
+ "models": [
+  {
+   "name": "whisper-small, zero-shot",
+   "ours": false,
+   "test": 0.10501623962468423,
+   "test_ci": [
+    0.0714080660832494,
+    0.15055660906373014
+   ],
+   "ls": 0.02894356005788712,
+   "params": "0"
+  },
+  {
+   "name": "whisper-large-v3-turbo, zero-shot",
+   "ours": false,
+   "test": 0.07224828581739444,
+   "test_ci": [
+    0.05751462761003945,
+    0.09043460513711513
+   ],
+   "ls": 0.017945007235890015,
+   "params": "0"
+  },
+  {
+   "name": "whisper-small + LoRA (ours)",
+   "ours": true,
+   "test": 0.09252977264525442,
+   "test_ci": [
+    0.057183819364563994,
+    0.140463814769126
+   ],
+   "ls": 0.04013506994693681,
+   "params": "13.0M (5.1%)"
+  }
+ ],
+ "comparisons": [
+  {
+   "label": "Svarah test vs stock whisper-small",
+   "base": 0.10501623962468423,
+   "ours": 0.09252977264525442,
+   "delta": -0.012486466979429817,
+   "lo": -0.06748382999632331,
+   "hi": 0.027131401190770982,
+   "verdict": "not significant"
+  },
+  {
+   "label": "Svarah test vs large-v3-turbo",
+   "base": 0.07224828581739444,
+   "ours": 0.09252977264525442,
+   "delta": 0.020281486827859976,
+   "lo": -0.010011498975003325,
+   "hi": 0.05284400005847539,
+   "verdict": "not significant"
+  },
+  {
+   "label": "Svarah val vs stock small (picked the checkpoint)",
+   "base": 0.10007513148009016,
+   "ours": 0.0608564988730278,
+   "delta": -0.03921863260706236,
+   "lo": -0.0853491235239237,
+   "hi": -0.013681880162287233,
+   "verdict": "significant, better"
+  },
+  {
+   "label": "LibriSpeech-500 vs stock small",
+   "base": 0.02894356005788712,
+   "ours": 0.04013506994693681,
+   "delta": 0.01119150988904969,
+   "lo": 0.008130694518337776,
+   "hi": 0.014726865466472283,
+   "verdict": "significant, worse"
+  }
+ ],
+ "split": "79 / 11 / 21",
+ "github": "https://github.com/kumarswamyg2005/svara-tune",
+ "adapter_id": "ks12G55/whisper-small-svarah-lora",
+ "onnx": {
+  "stock": "ks12G55/whisper-small-svara-stock-onnx",
+  "ours": "ks12G55/whisper-small-svarah-lora-onnx"
+ },
+ "browser_check": {
+  "n_clips": 100,
+  "seed": 42,
+  "quantization": "dynamic 8-bit (MatMul/Gemm), onnxruntime CPU",
+  "stock_q8": 0.09405568096313018,
+  "stock_fp16": 0.08803611738148984,
+  "stock_identical_outputs": 78,
+  "ours_q8": 0.0872836719337848,
+  "ours_fp16": 0.0872836719337848,
+  "ours_identical_outputs": 81
+ }
+}

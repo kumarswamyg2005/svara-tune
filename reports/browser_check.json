@@ -1,0 +1,11 @@
+{
+ "n_clips": 100,
+ "seed": 42,
+ "quantization": "dynamic 8-bit (MatMul/Gemm), onnxruntime CPU",
+ "stock_q8": 0.09405568096313018,
+ "stock_fp16": 0.08803611738148984,
+ "stock_identical_outputs": 78,
+ "ours_q8": 0.0872836719337848,
+ "ours_fp16": 0.0872836719337848,
+ "ours_identical_outputs": 81
+}

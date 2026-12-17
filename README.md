@@ -13,7 +13,7 @@ rebuilt from demographic metadata. The full report, including every clip where o
 is in [reports/RESULTS.md](reports/RESULTS.md).
 
 - Adapter and model card: https://huggingface.co/ks12G55/whisper-small-svarah-lora
-- Demo (stock vs fine-tuned, side by side): runs locally, see [Demo](#demo) below
+- Try it in your browser (stock vs fine-tuned, side by side): https://huggingface.co/spaces/ks12G55/svara-tune
 
 ## Results
 
@@ -73,7 +73,23 @@ uv run python scripts/push_to_hub.py --dry-run    # builds model card + demo ass
 
 ## Demo
 
-A Gradio app that transcribes your recording, an upload, or one of three random Svarah test
+**In the browser:** https://huggingface.co/spaces/ks12G55/svara-tune (a static page, no server).
+It runs both models with transformers.js on your CPU: record yourself, upload audio, or pick a
+test clip. The first run downloads two 8-bit ONNX models (about 750 MB, then cached); each clip
+then takes about 12 s per model. The 8-bit copies were scored against the report's GPU outputs
+on 100 test clips ([reports/browser_check.json](reports/browser_check.json)): ours is
+unchanged at 8.7%, stock goes from 8.8% to 9.4%, so in the browser the gap looks slightly
+larger than it really is. To rebuild:
+
+```bash
+uv run --with "optimum[onnxruntime]==2.1.0" --with optimum-onnx==0.1.0 \
+    python scripts/export_onnx.py --out /tmp/onnx --push   # merge LoRA, export, quantize, upload
+uv run --with "optimum[onnxruntime]==2.1.0" --with optimum-onnx==0.1.0 \
+    python scripts/check_onnx.py --onnx /tmp/onnx           # 8-bit vs GPU WER on 100 clips
+uv run python scripts/build_site.py --publish               # site/ -> static Space
+```
+
+**Locally, full precision:** a Gradio app that transcribes your recording, an upload, or one of three random Svarah test
 clips with both models, and underlines the words where they differ. It loads the adapter from
 the Hub; on a laptop CPU each clip takes about 15 s.
 
@@ -140,7 +156,8 @@ src/svara/        policy, data, split, normalize, metrics, decode, train, evalua
 scripts/          thin CLIs, plus kaggle_pipeline.sh
 runs/             results.json + predictions.jsonl per eval, training logs (no weights)
 reports/          RESULTS.md and figures
-demo/             Gradio app for the Hugging Face Space
+demo/             Gradio app (local, full precision)
+site/             static browser demo + results page (Hugging Face Space)
 docs/             ARCHITECTURE.md and ADRs
 tests/            pytest suite
 ```
