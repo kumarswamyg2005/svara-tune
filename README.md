@@ -1,5 +1,8 @@
 # svara-tune
 
+**Try it in your browser:** [huggingface.co/spaces/ks12G55/svara-tune](https://huggingface.co/spaces/ks12G55/svara-tune).
+Record or upload speech and see stock whisper-small and the fine-tuned model side by side.
+
 I fine-tuned whisper-small with LoRA on Svarah, AI4Bharat's 9.6-hour set of Indian-accented
 English, and scored it on speakers it never saw in training. The gain is smaller than I hoped.
 On 21 held-out speaker groups, WER went from 10.5% to 9.3%; the 95% CI of that change runs
@@ -13,7 +16,6 @@ rebuilt from demographic metadata. The full report, including every clip where o
 is in [reports/RESULTS.md](reports/RESULTS.md).
 
 - Adapter and model card: https://huggingface.co/ks12G55/whisper-small-svarah-lora
-- Try it in your browser (stock vs fine-tuned, side by side): https://huggingface.co/spaces/ks12G55/svara-tune
 
 ## Results
 
@@ -75,11 +77,13 @@ uv run python scripts/push_to_hub.py --dry-run    # builds model card + demo ass
 
 **In the browser:** https://huggingface.co/spaces/ks12G55/svara-tune (a static page, no server).
 It runs both models with transformers.js on your CPU: record yourself, upload audio, or pick a
-test clip. The first run downloads two 8-bit ONNX models (about 750 MB, then cached); each clip
-then takes about 12 s per model. The 8-bit copies were scored against the report's GPU outputs
-on 100 test clips ([reports/browser_check.json](reports/browser_check.json)): ours is
-unchanged at 8.7%, stock goes from 8.8% to 9.4%, so in the browser the gap looks slightly
-larger than it really is. To rebuild:
+test clip. As soon as the page opens it streams two 8-bit ONNX models (about 750 MB) into the
+browser's cache, once. On each run it loads one model at a time and frees it afterwards, because
+both together need about 3 GB and made an 8 GB laptop swap. On a laptop CPU each model takes
+roughly 10-15 s per clip plus a few seconds to load. The 8-bit copies were scored against the
+report's GPU outputs on 100 test clips
+([reports/browser_check.json](reports/browser_check.json)): ours is unchanged at 8.7%, stock
+goes from 8.8% to 9.4%, so in the browser the gap looks slightly larger than it really is. To rebuild:
 
 ```bash
 uv run --with "optimum[onnxruntime]==2.1.0" --with optimum-onnx==0.1.0 \

@@ -15,7 +15,20 @@ Vernacular: a lab bench. An oscilloscope trace, a measurement logbook. The reade
 - Inter for UI text, JetBrains Mono for transcripts and numbers. Nothing else.
 - Numbers right-aligned, tabular figures, WER always to 1 decimal with "%".
 
-## Demo layout (Gradio)
+## Website (site/index.html), revised 2026-12-17
+
+The first version (dark #0F1115, Inter + JetBrains Mono, teal accent, five identical step
+cards) read as AI-generated. It now follows the `human-web-design` skill:
+- Genre: a short lab report with one working instrument in it. Readers are ML engineers.
+- Type: IBM Plex Sans (built for technical documentation, has tabular figures); IBM Plex Mono
+  only for raw model output.
+- Color: white page, ink #1A1A1A, links #1A4FA0 underlined. Teal = ours, grey = stock, red =
+  regression, same as the charts. Differing words get a pale yellow marker, like tracked changes.
+- Layout: 680px reading column, tables and figures up to 880px. Only the test bench is boxed,
+  because it is the one thing the reader operates. Pipeline is a table, not cards.
+- Voice: first person, numbers first, byline and date at the top.
+
+## Demo layout (Gradio, local only)
 ```
 +--------------------------------------------------------------+
 | svara-tune  ·  Whisper-small + LoRA on Indian-accented English|

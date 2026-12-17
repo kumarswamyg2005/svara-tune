@@ -104,6 +104,16 @@
   "stock": "ks12G55/whisper-small-svara-stock-onnx",
   "ours": "ks12G55/whisper-small-svarah-lora-onnx"
  },
+ "onnx_sizes": {
+  "ks12G55/whisper-small-svara-stock-onnx": {
+   "onnx/decoder_model_merged_quantized.onnx": 275790745,
+   "onnx/encoder_model_quantized.onnx": 98075813
+  },
+  "ks12G55/whisper-small-svarah-lora-onnx": {
+   "onnx/decoder_model_merged_quantized.onnx": 275790747,
+   "onnx/encoder_model_quantized.onnx": 98075813
+  }
+ },
  "browser_check": {
   "n_clips": 100,
   "seed": 42,

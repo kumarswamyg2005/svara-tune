@@ -29,6 +29,21 @@ ONNX = {
 SPACE_ID = "ks12G55/svara-tune"
 
 
+def onnx_sizes() -> dict:
+    """Byte size of each .onnx file, so the page can show one progress bar with a fixed total."""
+    from huggingface_hub import HfApi
+
+    api = HfApi()
+    return {
+        repo: {
+            f.rfilename: f.size
+            for f in api.model_info(repo, files_metadata=True).siblings
+            if f.rfilename.endswith(".onnx")
+        }
+        for repo in ONNX.values()
+    }
+
+
 def build() -> dict:
     runs = load_runs(ROOT / "runs")
     summary = json.loads((ROOT / "runs/lora_small_r32_s42/train_summary.json").read_text())
@@ -83,6 +98,7 @@ def build() -> dict:
         "github": GITHUB,
         "adapter_id": ADAPTER_ID,
         "onnx": ONNX,
+        "onnx_sizes": onnx_sizes(),
         "browser_check": json.loads(check.read_text()) if check.exists() else None,
     }
     SITE.mkdir(exist_ok=True)
