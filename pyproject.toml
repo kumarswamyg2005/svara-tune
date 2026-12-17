@@ -39,3 +39,9 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["slow: downloads a model and runs inference (deselect with -m 'not slow')"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/push_to_hub.py" = ["E501"]  # markdown template lines
+
+[tool.ruff.lint.isort]
+known-first-party = ["svara"]

@@ -1,0 +1,27 @@
+{
+ "base_wer": 0.10501623962468423,
+ "base_ci": [
+  0.0714080660832494,
+  0.15055660906373014
+ ],
+ "ours_wer": 0.09252977264525442,
+ "ours_ci": [
+  0.057183819364563994,
+  0.140463814769126
+ ],
+ "delta": -0.012486466979429817,
+ "delta_ci": [
+  -0.06748382999632331,
+  0.027131401190770982
+ ],
+ "verdict": "not significant",
+ "n_speakers": 21,
+ "n_clips": 1227,
+ "turbo_wer": 0.07224828581739444,
+ "ls_base": 0.02894356005788712,
+ "ls_ours": 0.04013506994693681,
+ "ls_verdict": "significant, worse",
+ "decode_config_hash": "0bfc9499a97ac277",
+ "adapter_id": "ks12G55/whisper-small-svarah-lora",
+ "github": "https://github.com/kumarswamyg2005/svara-tune"
+}
